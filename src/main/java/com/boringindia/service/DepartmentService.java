@@ -1,0 +1,34 @@
+package com.boringindia.service;
+
+import com.boringindia.entity.Department;
+import com.boringindia.repository.DepartmentRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class DepartmentService {
+
+    private final DepartmentRepository departmentRepository;
+
+    public DepartmentService(DepartmentRepository departmentRepository) {
+        this.departmentRepository = departmentRepository;
+    }
+
+    public List<Department> getAll() {
+        return departmentRepository.findAll();
+    }
+
+    public Optional<Department> getById(Long id) {
+        return departmentRepository.findById(id);
+    }
+
+    public Department save(Department department) {
+        return departmentRepository.save(department);
+    }
+
+    public void delete(Long id) {
+        departmentRepository.deleteById(id);
+    }
+}
